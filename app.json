@@ -1,23 +1,43 @@
 {
   "expo": {
-    "name": "project-major",
-    "slug": "project-major",
+    "name": "Volunteer Helper",
+    "slug": "volunteer-helper",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "projectmajor",
+    "scheme": "volunteerhelper",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.volunteerhelper.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app uses location to help you find volunteers and help requests nearby.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app uses location to help you find volunteers and help requests nearby.",
+        "NSCameraUsageDescription": "This app uses the camera to take photos for help requests and profile pictures.",
+        "NSPhotoLibraryUsageDescription": "This app uses the photo library to select images for help requests and profile pictures.",
+        "NSMicrophoneUsageDescription": "This app uses the microphone for voice messages in chat."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#6200EE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "package": "com.volunteerhelper.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECORD_AUDIO"
+      ],
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
@@ -33,16 +53,49 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "#6200EE",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#1A1A1A"
           }
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Volunteer Helper to use your location to find nearby volunteers and help requests.",
+          "locationAlwaysPermission": "Allow Volunteer Helper to use your location to find nearby volunteers and help requests.",
+          "locationWhenInUsePermission": "Allow Volunteer Helper to use your location to find nearby volunteers and help requests.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "The app accesses your photos to let you select images for help requests and profile pictures.",
+          "cameraPermission": "The app accesses your camera to let you take photos for help requests and profile pictures."
+        }
+      ],
+      "expo-asset",
+      [
+        "@rnmapbox/maps",
+        {
+          "RNMapboxMapsDownloadToken": "sk.ey.."
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "your-project-id-here"
+      }
     }
   }
 }

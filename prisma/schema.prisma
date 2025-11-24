@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "mongodb"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  clerkId     String   @unique
+  role        UserRole
+  email       String   @unique
+  profile     Profile?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Profile {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @unique @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id])
+  firstName   String
+  lastName    String
+  bio         String?
+  location    Location?
+  skills      String[] // For volunteers
+  needs       String[] // For users seeking help
+  isAvailable Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Location {
+  id        String  @id @default(auto()) @map("_id") @db.ObjectId
+  profileId String  @unique @db.ObjectId
+  profile   Profile @relation(fields: [profileId], references: [id])
+  latitude  Float
+  longitude Float
+  address   String?
+  city      String
+  country   String
+}
+
+enum UserRole {
+  VOLUNTEER
+  USER
+}
